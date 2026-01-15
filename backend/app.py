@@ -1,9 +1,23 @@
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 import json
+import os
 
 app = Flask(__name__)
-CORS(app)  # Allow requests from React frontend
+
+# CORS configuration for production
+allowed_origins = [
+    'https://printverse3d.co',
+    'https://www.printverse3d.co',
+    'http://localhost:5173',  # Keep for local development
+    'http://127.0.0.1:5173',
+]
+
+# Allow custom origin from environment variable
+if os.getenv('ALLOWED_ORIGINS'):
+    allowed_origins.extend(os.getenv('ALLOWED_ORIGINS').split(','))
+
+CORS(app, origins=allowed_origins)
 
 # Sample data for 3D printing services
 materials = {
@@ -106,5 +120,8 @@ def get_services():
     return jsonify(services)
 
 if __name__ == "__main__":
-    app.run(port=5001, debug=True)
+    port = int(os.getenv('PORT', 5001))
+    debug = os.getenv('FLASK_ENV') == 'development'
+    host = os.getenv('HOST', '0.0.0.0')
+    app.run(host=host, port=port, debug=debug)
 

@@ -16,6 +16,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  width: 100%;
 }
 
 /* Navigation */
@@ -80,9 +81,10 @@ body {
 }
 
 .container {
-  max-width: 1200px;
+  max-width: 100%;
   margin: 0 auto;
   padding: 0 2rem;
+  width: 100%;
 }
 
 /* Home Page */
@@ -95,6 +97,7 @@ body {
   color: white;
   padding: 4rem 0;
   text-align: center;
+  width: 100%;
 }
 
 .hero-content h1 {
@@ -222,7 +225,7 @@ body {
 }
 
 .service-card {
-  background: white;
+  background: rgb(229, 214, 214);
   padding: 2rem;
   border-radius: 15px;
   box-shadow: 0 5px 20px rgba(0,0,0,0.1);
